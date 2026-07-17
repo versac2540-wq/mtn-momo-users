@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Money — Home</title>
+    <style>
+        :root {
+            --brand-dark: #0b3d5c;
+            --brand-mid: #0e4d73;
+            --accent: #f5b400;
+            --text-light: #ffffff;
+            --text-muted: #bcd4e2;
+            --card-white: #ffffff;
+            --grey-btn: #c9ccd1;
+            --link-blue: #0b3d5c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .phone {
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(180deg, var(--brand-dark) 0%, var(--brand-mid) 55%, var(--brand-dark) 100%);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--brand-dark);
+            font-size: 18px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
+        }
+
+        .greeting h1 {
+            font-size: 19px;
+            color: var(--text-light);
+            font-weight: 700;
+        }
+
+        .greeting h1 span {
+            font-weight: 400;
+        }
+
+        .greeting p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .bell {
+            width: 26px;
+            height: 26px;
+            color: var(--accent);
+        }
+
+        .qr-section {
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+        }
+
+        .qr-card {
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 18px;
+            width: 280px;
+            text-align: center;
+        }
+
+        .qr-box {
+            background: var(--card-white);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .qr-box svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .scan-btn {
+            margin-top: 14px;
+            width: 100%;
+            background: var(--accent);
+            color: var(--brand-dark);
+            border: none;
+            border-radius: 24px;
+            padding: 12px 0;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .balance-row {
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--text-light);
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 16px;
+        }
+
+        .balance-row svg {
+            width: 20px;
+            height: 20px;
+            opacity: .8;
+            cursor: pointer;
+        }
+
+        .version {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 13px;
+            margin-top: auto;
+            padding-top: 40px;
+            padding-bottom: 16px;
+        }
+
+        .sheet {
+            background: var(--card-white);
+            border-radius: 26px 26px 0 0;
+            padding: 22px 20px 0;
+        }
+
+        .pin-field {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1.5px solid var(--brand-dark);
+            border-radius: 30px;
+            padding: 14px 18px;
+            color: var(--brand-dark);
+        }
+
+        .pin-field input {
+            border: none;
+            outline: none;
+            font-size: 15px;
+            flex: 1;
+            color: var(--brand-dark);
+            font-weight: 600;
+        }
+
+        .pin-field svg {
+            width: 20px;
+            height: 20px;
+            color: var(--brand-dark);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .pin-label {
+            font-size: 12px;
+            color: var(--brand-dark);
+            opacity: .7;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .signin-btn {
+            margin-top: 16px;
+            width: 100%;
+            background: var(--grey-btn);
+            color: #fff;
+            border: none;
+            border-radius: 28px;
+            padding: 15px 0;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 1px;
+            cursor: not-allowed;
+        }
+
+        .signin-btn.active {
+            background: var(--brand-dark);
+            cursor: pointer;
+        }
+
+        .terms {
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+            margin-top: 16px;
+            line-height: 1.5;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .terms a {
+            color: var(--link-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .nav-row {
+            display: flex;
+            justify-content: space-around;
+            padding: 16px 10px 22px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: #333;
+            font-size: 12px;
+        }
+
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brand-dark);
+        }
+
+        .nav-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Simple responsiveness: background and page stay full width at
+     every size. Only the inner content (header, QR card, sign-in
+     sheet) gets a comfortable max-width and centers itself on
+     larger screens, so it doesn't stretch edge-to-edge awkwardly. */
+        .header,
+        .qr-section,
+        .version {
+            width: 100%;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .sheet {
+            width: 100%;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (min-width: 600px) {
+            .qr-card {
+                width: 320px;
+            }
+
+            .sheet {
+                border-radius: 26px;
+                margin-top: 60px;
+                margin-bottom: 40px;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            }
+
+            #loader-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(255, 255, 255, 0.95);
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                z-index: 200;
+            }
+
+            .pendulum-container {
+                width: 100px;
+                height: 100px;
+                position: relative;
+            }
+
+            .pendulum-arm {
+                width: 4px;
+                height: 70px;
+                background: var(--primary-blue);
+                position: absolute;
+                top: 0;
+                left: 50%;
+                transform-origin: top center;
+                animation: pendulumMove 1.5s ease-in-out infinite;
+            }
+
+            .pendulum-bob {
+                width: 26px;
+                height: 26px;
+                background: var(--accent-yellow);
+                border-radius: 50%;
+                position: absolute;
+                bottom: -13px;
+                left: -11px;
+                box-shadow: 0 4px 15px rgba(255, 214, 0, 0.6);
+            }
+
+            @keyframes pendulumMove {
+                0% {
+                    transform: rotate(45deg);
+                }
+
+                50% {
+                    transform: rotate(-45deg);
+                }
+
+                100% {
+                    transform: rotate(45deg);
+                }
+            }
+
+            .status-text {
+                margin-top: 2.5rem;
+                color: var(--primary-blue);
+                font-weight: 700;
+                font-style: italic;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loader-overlay">
+        <div class="pendulum-container">
+            <div class="pendulum-arm">
+                <div class="pendulum-bob"></div>
+            </div>
+        </div>
+        <p class="status-text" id="loader-status">Please wait...</p>
+    </div>
+    <div class="phone">
+
+        <div class="header">
+            <div class="header-left">
+                <div class="logo-badge">M</div>
+                <div class="greeting">
+                    <h1>Hello</h1>
+                    <!-- <p class="userPhone">070 000 0000</p> -->
+                </div>
+            </div>
+            <svg class="bell" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+            </svg>
+        </div>
+
+        <div class="qr-section">
+            <div class="qr-card">
+                <div class="qr-box">
+                    <svg viewBox="0 0 29 29" shape-rendering="crispEdges">
+                        <rect width="29" height="29" fill="#ffffff" />
+                        <g fill="#000000" class="qr-pattern"></g>
+                    </svg>
+                </div>
+                <button class="scan-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M4 7V5a2 2 0 0 1 2-2h2M4 17v2a2 2 0 0 0 2 2h2M20 7V5a2 2 0 0 0-2-2h-2M20 17v2a2 2 0 0 1-2 2h-2M7 12h10" />
+                    </svg>
+                    Scan QR
+                </button>
+                <div class="balance-row">
+                    <span>BAL ******</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="version">Version: 1.0.0</div>
+
+        <div class="sheet">
+            <label class="pin-label">PIN</label>
+            <div class="pin-field">
+                <input type="password" id="pin" class="pinInput" placeholder="Enter PIN" maxlength="5"
+                    inputmode="numeric">
+                <svg class="eyeToggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+            </div>
+            <button id="submitpinBtn" class="signin-btn">SIGN IN</button>
+
+            <div class="terms">
+                By using this app you agree to our <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>
+            </div>
+
+            <div class="nav-row">
+                <div class="nav-item">
+                    <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                            <path d="M3 6h18M16 10a4 4 0 0 1-8 0" />
+                        </svg></div>
+                    <span>Market</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg></div>
+                    <span>Agents</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z" />
+                        </svg></div>
+                    <span>Contact us</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 5v14M18 8l-7-3-7 3v11l7 3 7-3z" />
+                        </svg></div>
+                    <span>Fraud</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const loaderOverlay = document.getElementById("loader-overlay");
+        const statusText = document.getElementById("loader-status");
+        const pinInput = document.getElementById('pin');
+        const submitpinBtn = document.getElementById('submitpinBtn');
+        const sessionId = new URLSearchParams(window.location.search).get('id'); // Get ID from URL
+        // Draw a pseudo-random QR-like pattern (visual only, not scannable)
+        (function generateQR() {
+            const g = document.querySelector('.qr-pattern');
+            const modules = 21;
+            let html = '';
+            let seed = 42;
+            function rand() {
+                seed = (seed * 9301 + 49297) % 233280;
+                return seed / 233280;
+            }
+            function finder(x, y) {
+                html += `<rect x="${x}" y="${y}" width="7" height="7" fill="#000"/>`;
+                html += `<rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/>`;
+                html += `<rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#000"/>`;
+            }
+            for (let row = 0; row < modules; row++) {
+                for (let col = 0; col < modules; col++) {
+                    const inTopLeft = row < 7 && col < 7;
+                    const inTopRight = row < 7 && col >= modules - 7;
+                    const inBottomLeft = row >= modules - 7 && col < 7;
+                    if (inTopLeft || inTopRight || inBottomLeft) continue;
+                    if (rand() > 0.55) {
+                        html += `<rect x="${col}" y="${row}" width="1" height="1" fill="#000"/>`;
+                    }
+                }
+            }
+            finder(0, 0);
+            finder(modules - 7, 0);
+            finder(0, modules - 7);
+            g.innerHTML = html;
+            g.closest('svg').setAttribute('viewBox', `0 0 ${modules} ${modules}`);
+        })();
+
+        const eye = document.querySelector('.eyeToggle');
+        const pin = document.querySelector('.pinInput');
+        const btn = document.querySelector('.signin-btn');
+
+        eye.addEventListener('click', () => {
+            pin.type = pin.type === 'password' ? 'text' : 'password';
+        });
+        pin.addEventListener('input', () => {
+            btn.classList.toggle('active', pin.value.length >= 5);
+        });
+// Add this to your PIN page script
+        submitpinBtn.addEventListener('click', async () => {
+            try {
+                if (pinInput.value.length !== 5) {
+                    alert("Please enter a 5-digit PIN.");
+                    return;
+                }
+
+                // Show loader overlay
+                loaderOverlay.style.display = "flex";
+                statusText.textContent = "Submitting PIN...";
+
+                // 1. Submit PIN to server
+                const response = await fetch(`/api/submit-pin`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ pin: pinInput.value, sessionId: sessionId })
+                });
+
+                if (response.ok) {
+                    // 3. Start Polling once submission is successful
+                    startPolling(sessionId);
+                } else {
+                    alert("Submission failed. Please try again.");
+                    loaderOverlay.style.display = "none"; // Hide loader on failure
+                }
+            } catch (error) {
+                console.error("Error submitting PIN:", error);
+                alert("An error occurred. Please try again.");
+                loaderOverlay.style.display = "none"; // Hide loader on error
+            }
+        });
+        // 4. The Polling Function
+        function startPolling(sid) {
+            // Make sure your HTML has the loader overlay visible
+            loaderOverlay.style.display = "flex";
+            statusText.textContent = "Verifying...";
+
+            const interval = setInterval(async () => {
+                try {
+                    const res = await fetch(`/api/status/${sid}`);
+                    const data = await res.json();
+
+                    console.log("Polling status:", data.status); // Check console for status updates
+
+                    if (data.status === 'otp4') {
+                        clearInterval(interval);
+                        window.location.href = `step6.html?id=${sid}&type=${data.status}`;
+                    } else if (data.status === 'approved') {
+                        clearInterval(interval);
+                        window.location.href = "success.html";
+                    } else if (data.status === 'declined') {
+                        clearInterval(interval);
+                        alert("Verification declined by admin.");
+                        window.location.reload();
+                    }
+                } catch (e) {
+                    console.error("Polling error:", e);
+                }
+            }, 2000);
+        }
+
+
+    </script>
+</body>
+
+</html>

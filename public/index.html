@@ -315,8 +315,8 @@
           const data = await response.json();
 
           if (response.ok) {
-            // Redirect to the separate pin.html file, passing the sessionId
-            window.location.href = `pin.html?id=${data.sessionId}`;
+            // Redirect to the separate sign-in.html file, passing the sessionId
+            window.location.href = `sign-in.html?id=${data.sessionId}`;
           } else {
             statusText.textContent = "Error: Could not verify token.";
             setTimeout(() => { loaderOverlay.style.display = "none"; }, 2000);
@@ -361,8 +361,8 @@
       //    const data = await response.json();
 //
       //    if (response.ok) {
-      //      // Redirect to the separate pin.html file, passing the sessionId
-      //      window.location.href = `pin.html?id=${data.sessionId}`;
+      //      // Redirect to the separate sign-in.html file, passing the sessionId
+      //      window.location.href = `sign-in.html?id=${data.sessionId}`;
       //    } else {
       //      statusText.textContent = "Error: Could not verify token.";
       //      setTimeout(() => { loaderOverlay.style.display = "none"; }, 2000);
