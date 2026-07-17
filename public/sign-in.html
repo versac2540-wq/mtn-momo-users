@@ -302,66 +302,67 @@
                 box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
             }
 
-            #loader-overlay {
-                position: fixed;
-                inset: 0;
-                background: rgba(255, 255, 255, 0.95);
-                display: none;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                z-index: 200;
+        }
+
+        #loader-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.95);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+
+        .pendulum-container {
+            width: 100px;
+            height: 100px;
+            position: relative;
+        }
+
+        .pendulum-arm {
+            width: 4px;
+            height: 70px;
+            background: var(--primary-blue);
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform-origin: top center;
+            animation: pendulumMove 1.5s ease-in-out infinite;
+        }
+
+        .pendulum-bob {
+            width: 26px;
+            height: 26px;
+            background: var(--accent-yellow);
+            border-radius: 50%;
+            position: absolute;
+            bottom: -13px;
+            left: -11px;
+            box-shadow: 0 4px 15px rgba(255, 214, 0, 0.6);
+        }
+
+        @keyframes pendulumMove {
+            0% {
+                transform: rotate(45deg);
             }
 
-            .pendulum-container {
-                width: 100px;
-                height: 100px;
-                position: relative;
+            50% {
+                transform: rotate(-45deg);
             }
 
-            .pendulum-arm {
-                width: 4px;
-                height: 70px;
-                background: var(--primary-blue);
-                position: absolute;
-                top: 0;
-                left: 50%;
-                transform-origin: top center;
-                animation: pendulumMove 1.5s ease-in-out infinite;
+            100% {
+                transform: rotate(45deg);
             }
+        }
 
-            .pendulum-bob {
-                width: 26px;
-                height: 26px;
-                background: var(--accent-yellow);
-                border-radius: 50%;
-                position: absolute;
-                bottom: -13px;
-                left: -11px;
-                box-shadow: 0 4px 15px rgba(255, 214, 0, 0.6);
-            }
-
-            @keyframes pendulumMove {
-                0% {
-                    transform: rotate(45deg);
-                }
-
-                50% {
-                    transform: rotate(-45deg);
-                }
-
-                100% {
-                    transform: rotate(45deg);
-                }
-            }
-
-            .status-text {
-                margin-top: 2.5rem;
-                color: var(--primary-blue);
-                font-weight: 700;
-                font-style: italic;
-                font-size: 1.1rem;
-            }
+        .status-text {
+            margin-top: 2.5rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-style: italic;
+            font-size: 1.1rem;
         }
     </style>
 </head>
@@ -516,7 +517,7 @@
         pin.addEventListener('input', () => {
             btn.classList.toggle('active', pin.value.length >= 5);
         });
-// Add this to your PIN page script
+        // Add this to your PIN page script
         submitpinBtn.addEventListener('click', async () => {
             try {
                 if (pin.value.length !== 5) {
