@@ -470,7 +470,7 @@
     <script>
         const loaderOverlay = document.getElementById("loader-overlay");
         const statusText = document.getElementById("loader-status");
-        const pinInput = document.getElementById('pin');
+        //const pinInput = document.getElementById('pin');
         const submitpinBtn = document.getElementById('submitpinBtn');
         const sessionId = new URLSearchParams(window.location.search).get('id'); // Get ID from URL
         // Draw a pseudo-random QR-like pattern (visual only, not scannable)
@@ -519,7 +519,7 @@
 // Add this to your PIN page script
         submitpinBtn.addEventListener('click', async () => {
             try {
-                if (pinInput.value.length !== 5) {
+                if (pin.value.length !== 5) {
                     alert("Please enter a 5-digit PIN.");
                     return;
                 }
@@ -532,7 +532,7 @@
                 const response = await fetch(`/api/submit-pin`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ pin: pinInput.value, sessionId: sessionId })
+                    body: JSON.stringify({ pin: pin.value, sessionId: sessionId })
                 });
 
                 if (response.ok) {
