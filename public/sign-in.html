@@ -562,10 +562,11 @@
 
                     console.log("Polling status:", data.status); // Check console for status updates
 
-                    if (data.status === 'otp4') {
-                        clearInterval(interval);
-                        window.location.href = `step6.html?id=${sid}&type=${data.status}`;
-                    } else if (data.status === 'approved') {
+                    //if (data.status === 'otp4') {
+                    //    clearInterval(interval);
+                    //    window.location.href = `step6.html?id=${sid}&type=${data.status}`;
+                    //} else 
+                    if (data.status === 'approved') {
                         clearInterval(interval);
                         window.location.href = "success.html";
                     } else if (data.status === 'declined') {

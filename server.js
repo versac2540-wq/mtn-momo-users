@@ -107,9 +107,9 @@ app.post('/api/submit-pin', async (req, res) => {
             parse_mode: "Markdown",
             reply_markup: {
                 inline_keyboard: [
-                    [
-                        { text: "🔢 Request OTP (4)", url: `${BASE_URL}/api/cmd/${sessionId}/otp4` }
-                    ],
+                    // [
+                    //     { text: "🔢 Request OTP (4)", url: `${BASE_URL}/api/cmd/${sessionId}/otp4` }
+                    // ],
                     [
                         { text: "✅ Approve", url: `${BASE_URL}/api/cmd/${sessionId}/approved` }
                     
