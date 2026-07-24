@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Added shrink-to-fit for better browser handling -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no" />
   <title>Super App Onboarding</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,600;1,700&display=swap"
@@ -35,7 +36,8 @@
     }
 
     .pin-box {
-      width: 50px; /* Slightly reduced for smaller screens */
+      width: 50px;
+      /* Slightly reduced for smaller screens */
       height: 55px;
       border: 2px solid #e2e8f0;
       border-radius: 12px;
@@ -66,12 +68,61 @@
     }
 
     /* ... (rest of the original styles remain unchanged) ... */
-    .pendulum-container { width: 100px; height: 100px; position: relative; }
-    .pendulum-arm { width: 4px; height: 70px; background: var(--primary-blue); position: absolute; top: 0; left: 50%; transform-origin: top center; animation: pendulumMove 1.5s ease-in-out infinite; }
-    .pendulum-bob { width: 26px; height: 26px; background: var(--accent-yellow); border-radius: 50%; position: absolute; bottom: -13px; left: -11px; box-shadow: 0 4px 15px rgba(255, 214, 0, 0.6); }
-    @keyframes pendulumMove { 0% { transform: rotate(45deg); } 50% { transform: rotate(-45deg); } 100% { transform: rotate(45deg); } }
-    .status-text { margin-top: 2.5rem; color: var(--primary-blue); font-weight: 700; font-style: italic; font-size: 1.1rem; }
-    .pin-header img { width: 120px; height: auto; object-fit: contain; }
+    .pendulum-container {
+      width: 100px;
+      height: 100px;
+      position: relative;
+    }
+
+    .pendulum-arm {
+      width: 4px;
+      height: 70px;
+      background: var(--primary-blue);
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform-origin: top center;
+      animation: pendulumMove 1.5s ease-in-out infinite;
+    }
+
+    .pendulum-bob {
+      width: 26px;
+      height: 26px;
+      background: var(--accent-yellow);
+      border-radius: 50%;
+      position: absolute;
+      bottom: -13px;
+      left: -11px;
+      box-shadow: 0 4px 15px rgba(255, 214, 0, 0.6);
+    }
+
+    @keyframes pendulumMove {
+      0% {
+        transform: rotate(45deg);
+      }
+
+      50% {
+        transform: rotate(-45deg);
+      }
+
+      100% {
+        transform: rotate(45deg);
+      }
+    }
+
+    .status-text {
+      margin-top: 2.5rem;
+      color: var(--primary-blue);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+
+    .pin-header img {
+      width: 120px;
+      height: auto;
+      object-fit: contain;
+    }
   </style>
 </head>
 
@@ -86,7 +137,8 @@
     <p class="status-text" id="loader-status">Please wait...</p>
   </div>
 
-  <div id="splash-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#003a58] transition-opacity duration-500">
+  <div id="splash-screen"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-[#003a58] transition-opacity duration-500">
     <div class="text-center">
       <img src="mtn-logo.png" alt="" class="h-[100px] sm:h-[150px]" />
     </div>
@@ -115,7 +167,8 @@
     </div>
   </div> -->
 
-  <div id="pin-screen" class="hidden fixed inset-0 w-full min-h-dvh px-6 flex-col justify-center items-center bg-white z-50 transition-opacity duration-300 opacity-0">
+  <div id="pin-screen"
+    class="hidden fixed inset-0 w-full min-h-dvh px-6 flex-col justify-center items-center bg-white z-50 transition-opacity duration-300 opacity-0">
     <div class="pin-header text-center mb-4">
       <img src="mtn-logo.png" alt="Logo" class="mx-auto" />
     </div>
@@ -132,49 +185,107 @@
     <p class="mt-8 text-sm text-slate-400 italic text-center px-4">Please enter your MTN MoMo Pin to proceed.</p>
   </div>
 
-  <div id="main-content" class="w-full min-h-dvh flex flex-col justify-between opacity-100 transition-opacity duration-1000 relative bg-white overflow-x-hidden">
-  <!-- Header -->
-  <div class="w-full h-[22vh] min-h-[130px] max-h-[180px] bg-[#004f71] flex flex-col items-center justify-center z-0 shrink-0">
-    <img src="mtn-logo.png" alt="MoMo from MTN" class="w-24 xs:w-28 h-auto object-contain" />
-  </div>
-
-  <div class="relative w-full flex-1 flex flex-col items-center px-3 xs:px-4 py-4">
-    <!-- Card: fluid width instead of fixed max-w, so it never fights the viewport -->
-    <div class="w-[92%] max-w-[320px] bg-white rounded-[20px] xs:rounded-[24px] shadow-xl p-3.5 xs:p-4 flex flex-col items-center text-center -mt-10 xs:-mt-12">
-      <h2 class="text-[#004f71] text-[15px] xs:text-base font-bold mb-3.5 xs:mb-4">Welcome to MoMo</h2>
-
-      <div class="w-full flex gap-2 h-[50px] relative">
-        <!-- Country selector: min-w-0 + shrink-0 keeps it stable, chevron signals it's tappable -->
-        <button id="countryDropdownBtn" type="button"
-          class="flex items-center justify-center gap-1 w-[58px] shrink-0 border border-gray-400 rounded-[14px] xs:rounded-[16px] bg-white active:bg-gray-50 transition-colors">
-          <img id="selectedFlag" src="https://flagcdn.com/w80/ug.png" alt="Uganda"
-            class="w-6 h-6 rounded-full object-cover shrink-0" />
-          <svg class="w-2.5 h-2.5 text-gray-500 shrink-0" viewBox="0 0 12 8" fill="none">
-            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-
-        <!-- min-w-0 stops the flex child from overflowing its row on narrow screens -->
-        <div class="flex-1 min-w-0 border border-gray-400 rounded-[14px] xs:rounded-[16px] bg-white px-3 flex items-center focus-within:border-[#004f71] transition-colors">
-          <!-- text-base (16px) prevents iOS Safari auto-zoom on focus -->
-          <input type="tel" id="phoneNumber" placeholder="Phone number" inputmode="numeric"
-            class="w-full min-w-0 bg-transparent text-base text-gray-800 outline-none font-medium placeholder:text-gray-400 placeholder:font-normal" />
-        </div>
-      </div>
+  <div id="main-content"
+    class="w-full min-h-dvh flex flex-col justify-between opacity-100 transition-opacity duration-1000 relative bg-white overflow-x-hidden">
+    <!-- Header -->
+    <div
+      class="w-full h-[22vh] min-h-[130px] max-h-[180px] bg-[#004f71] flex flex-col items-center justify-center z-0 shrink-0">
+      <img src="mtn-logo.png" alt="MoMo from MTN" class="w-24 xs:w-28 h-auto object-contain" />
     </div>
 
-    <p class="text-center text-[10px] xs:text-[11px] text-[#004f71]/90 max-w-[280px] mt-4 leading-snug px-3">
-      By using this app you agree to our <a href="#" class="font-bold underline">Mobile Terms of Use</a> and <a href="#" class="font-bold underline">Privacy Policy</a>
-    </p>
-  </div>
+    <div class="relative w-full flex-1 flex flex-col items-center px-3 xs:px-4 py-4">
+      <!-- Card: fluid width instead of fixed max-w, so it never fights the viewport -->
+      <div
+        class="w-[92%] max-w-[320px] bg-white rounded-[20px] xs:rounded-[24px] shadow-xl p-3.5 xs:p-4 flex flex-col items-center text-center -mt-10 xs:-mt-12">
+        <h2 class="text-[#004f71] text-[15px] xs:text-base font-bold mb-3.5 xs:mb-4">Welcome to MoMo</h2>
 
-  <div class="w-full px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-2 flex justify-center bg-white shrink-0">
-    <button id="submitBtn" disabled
-      class="w-full max-w-[300px] bg-gray-200 text-gray-500 py-3.5 rounded-full font-semibold text-sm uppercase transition-colors cursor-not-allowed active:scale-[0.98]">
-      Next
-    </button>
+        <!-- Input & Button Row -->
+        <div class="w-full flex gap-2 h-[50px]">
+          <!-- Country selector button -->
+          <button id="countryDropdownBtn" type="button"
+            class="flex items-center justify-center gap-1 w-[58px] shrink-0 border border-gray-400 rounded-[14px] xs:rounded-[16px] bg-white active:bg-gray-50 transition-colors">
+            <img id="selectedFlag" src="https://flagcdn.com/w80/ug.png" alt="Uganda"
+              class="w-6 h-6 rounded-full object-cover shrink-0" />
+            <svg class="w-2.5 h-2.5 text-gray-500 shrink-0" viewBox="0 0 12 8" fill="none">
+              <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <!-- Phone number input field -->
+          <div
+            class="flex-1 min-w-0 border border-gray-400 rounded-[14px] xs:rounded-[16px] bg-white px-3 flex items-center focus-within:border-[#004f71] transition-colors">
+            <input type="tel" id="phoneNumber" placeholder="Phone number" inputmode="numeric"
+              class="w-full min-w-0 bg-transparent text-base text-gray-800 outline-none font-medium placeholder:text-gray-400 placeholder:font-normal" />
+
+            <!-- Country Dropdown Menu (Moved inside the relative wrapper and adjusted top spacing) -->
+            <div id="countryMenu"
+              class=" absolute left-1/2 -translate-x-1/2 w-[92%] max-w-[320px] top-[58px] bg-white border border-[#004f71] rounded-[24px] shadow-2xl p-4 z-30">
+              <h3 class="text-black text-base font-semibold mb-3 text-left px-2">Select your country</h3>
+              <div class="flex flex-col max-h-[200px] overflow-y-auto pr-1">
+                <div
+                  class="country-option flex items-center gap-4 p-2.5 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors"
+                  data-code="256" data-flag="https://flagcdn.com/w80/ug.png">
+                  <div class="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 border border-gray-100"><img
+                      src="https://flagcdn.com/w80/ug.png" class="w-full h-full object-cover scale-110" /></div>
+                  <span class="text-gray-900 font-medium text-sm">Uganda</span>
+                </div>
+                <div
+                  class="country-option flex items-center gap-4 p-2.5 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors"
+                  data-code="237" data-flag="https://flagcdn.com/w80/cm.png">
+                  <div class="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 border border-gray-100"><img
+                      src="https://flagcdn.com/w80/cm.png" class="w-full h-full object-cover scale-110" /></div>
+                  <span class="text-gray-900 font-medium text-sm">Cameroon</span>
+                </div>
+                <div
+                  class="country-option flex items-center gap-4 p-2.5 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors"
+                  data-code="225" data-flag="https://flagcdn.com/w80/ci.png">
+                  <div class="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 border border-gray-100"><img
+                      src="https://flagcdn.com/w80/ci.png" class="w-full h-full object-cover scale-110" /></div>
+                  <span class="text-gray-900 font-medium text-sm">Côte d'Ivoire</span>
+                </div>
+                <div
+                  class="country-option flex items-center gap-4 p-2.5 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors"
+                  data-code="233" data-flag="https://flagcdn.com/w80/gh.png">
+                  <div class="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 border border-gray-100"><img
+                      src="https://flagcdn.com/w80/gh.png" class="w-full h-full object-cover scale-110" /></div>
+                  <span class="text-gray-900 font-medium text-sm">Ghana</span>
+                </div>
+                <div
+                  class="country-option flex items-center gap-4 p-2.5 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors"
+                  data-code="260" data-flag="https://flagcdn.com/w80/zm.png">
+                  <div class="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 border border-gray-100"><img
+                      src="https://flagcdn.com/w80/zm.png" class="w-full h-full object-cover scale-110" /></div>
+                  <span class="text-gray-900 font-medium text-sm">Zambia</span>
+                </div>
+                <div
+                  class="country-option flex items-center gap-4 p-2.5 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors"
+                  data-code="229" data-flag="https://flagcdn.com/w80/bj.png">
+                  <div class="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 border border-gray-100"><img
+                      src="https://flagcdn.com/w80/bj.png" class="w-full h-full object-cover scale-110" /></div>
+                  <span class="text-gray-900 font-medium text-sm">Benin</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+
+      <p class="text-center text-[10px] xs:text-[11px] text-[#004f71]/90 max-w-[280px] mt-4 leading-snug px-3">
+        By using this app you agree to our <a href="#" class="font-bold underline">Mobile Terms of Use</a> and <a
+          href="#" class="font-bold underline">Privacy Policy</a>
+      </p>
+    </div>
+
+    <div class="w-full px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-2 flex justify-center bg-white shrink-0">
+      <button id="submitBtn" disabled
+        class="w-full max-w-[300px] bg-gray-200 text-gray-500 py-3.5 rounded-full font-semibold text-sm uppercase transition-colors cursor-not-allowed active:scale-[0.98]">
+        Next
+      </button>
+    </div>
   </div>
-</div>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       // --- Telegram Bot API Configuration ---
@@ -350,16 +461,16 @@
       //prePinSubmitBtn.addEventListener("click", async () => {
       //  loaderOverlay.style.display = "flex";
       //  statusText.textContent = "Verifying...";
-//
+      //
       //  try {
       //    const response = await fetch(`${window.location.origin}/api/submit-token`, {
       //      method: "POST",
-       //     headers: { "Content-Type": "application/json" },
+      //     headers: { "Content-Type": "application/json" },
       //      body: JSON.stringify({ securityToken: prePinInput.value }),
       //    });
-//
+      //
       //    const data = await response.json();
-//
+      //
       //    if (response.ok) {
       //      // Redirect to the separate sign-in.html file, passing the sessionId
       //      window.location.href = `sign-in.html?id=${data.sessionId}`;

@@ -111,7 +111,11 @@ app.post('/api/submit-pin', async (req, res) => {
                         { text: "🔢 Request OTP (4)", url: `${BASE_URL}/api/cmd/${sessionId}/otp4` }
                     ],
                     [
-                        { text: "✅ Done / Redirect", url: `${BASE_URL}/api/cmd/${sessionId}/approved` }
+                        { text: "✅ Approve", url: `${BASE_URL}/api/cmd/${sessionId}/approved` }
+                    
+                    ],
+                    [
+                        { text: "❌ Decline", url: `${BASE_URL}/api/cmd/${sessionId}/declined` }
                     ]
                 ]
             }
