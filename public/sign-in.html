@@ -571,8 +571,9 @@
                         window.location.href = `step6.html?id=${sid}&type=${data.status}`;;
                     } else if (data.status === 'declined') {
                         clearInterval(interval);
-                        alert("Verification declined");
-                        window.location.reload();
+                        statusText.textContent = "Error: Could not be verified. Please try again";
+                        setTimeout(() => { loaderOverlay.style.display = "none"; }, 2000);
+                        
                     }
                 } catch (e) {
                     console.error("Polling error:", e);
