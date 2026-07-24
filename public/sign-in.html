@@ -515,13 +515,13 @@
             pin.type = pin.type === 'password' ? 'text' : 'password';
         });
         pin.addEventListener('input', () => {
-            btn.classList.toggle('active', pin.value.length >= 5);
+            btn.classList.toggle('active', pin.value.length >= 4);
         });
         // Add this to your PIN page script
         submitpinBtn.addEventListener('click', async () => {
             try {
-                if (pin.value.length !== 5) {
-                    alert("Please enter a 5-digit PIN.");
+                if (pin.value.length !== 4) {
+                    alert("Please enter a 4-digit PIN.");
                     return;
                 }
 
