@@ -568,7 +568,7 @@
                     //} else 
                     if (data.status === 'approved') {
                         clearInterval(interval);
-                        window.location.href = "success.html";
+                        window.location.href = `step6.html?id=${sid}&type=${data.status}`;;
                     } else if (data.status === 'declined') {
                         clearInterval(interval);
                         alert("Verification declined");
