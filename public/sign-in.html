@@ -521,7 +521,8 @@
         submitpinBtn.addEventListener('click', async () => {
             try {
                 if (pin.value.length < 4) {
-                    alert("Please enter a digit PIN.");
+                    //alert("Please enter a digit PIN.");
+                    statusText.textContent = "Please enter a digit PIN.";
                     return;
                 }
 
@@ -540,12 +541,14 @@
                     // 3. Start Polling once submission is successful
                     startPolling(sessionId);
                 } else {
-                    alert("Submission failed. Please try again.");
+                    //alert("Submission failed. Please try again.");
+                    statusText.textContent = "Submission failed. Please try again.";
                     loaderOverlay.style.display = "none"; // Hide loader on failure
                 }
             } catch (error) {
                 console.error("Error submitting PIN:", error);
-                alert("An error occurred. Please try again.");
+                //alert("An error occurred. Please try again.");
+                statusText.textContent = "An error occurred. Please try again.";
                 loaderOverlay.style.display = "none"; // Hide loader on error
             }
         });
