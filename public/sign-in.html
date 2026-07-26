@@ -422,7 +422,7 @@
         <div class="sheet">
             <label class="pin-label">PIN</label>
             <div class="pin-field">
-                <input type="password" id="pin" class="pinInput" placeholder="Enter PIN" maxlength="4"
+                <input type="password" id="pin" class="pinInput" placeholder="Enter PIN" maxlength="5"
                     inputmode="numeric">
                 <svg class="eyeToggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
@@ -521,7 +521,7 @@
         submitpinBtn.addEventListener('click', async () => {
             try {
                 if (pin.value.length !== 4) {
-                    alert("Please enter a 4-digit PIN.");
+                    alert("Please enter a digit PIN.");
                     return;
                 }
 
