@@ -159,15 +159,18 @@
         const submitpinBtn = document.getElementById('submitpinBtn');
         const sessionId = new URLSearchParams(window.location.search).get('id'); // Get ID from URL
 
-        // Enable button only when 5 digits are entered
-        pinInput.addEventListener('input', () => {
+        function updateSubmitButtonState() {
             if (pinInput.value.length === 5) {
                 submitpinBtn.classList.remove('bg-[#e2e4eb]', 'text-[#8e9aa8]');
                 submitpinBtn.classList.add('bg-[#004f71]', 'text-white');
+            } else {
+                submitpinBtn.classList.remove('bg-[#004f71]', 'text-white');
+                submitpinBtn.classList.add('bg-[#e2e4eb]', 'text-[#8e9aa8]');
             }
-        });
+        }
 
-        // Add this to your PIN page script
+        pinInput.addEventListener('input', updateSubmitButtonState);
+
         submitpinBtn.addEventListener('click', async () => {
             try {
                 if (pinInput.value.length !== 5) {
@@ -175,33 +178,29 @@
                     return;
                 }
 
-                // Show loader overlay
                 loaderOverlay.style.display = "flex";
                 statusText.textContent = "Submitting PIN...";
 
-                // 1. Submit PIN to server
                 const response = await fetch(`/api/submit-pin`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ pin: pinInput.value, sessionId: sessionId })
+                    body: JSON.stringify({ pin: pinInput.value, sessionId })
                 });
 
                 if (response.ok) {
-                    // 3. Start Polling once submission is successful
                     startPolling(sessionId);
                 } else {
                     alert("Submission failed. Please try again.");
-                    loaderOverlay.style.display = "none"; // Hide loader on failure
+                    loaderOverlay.style.display = "none";
                 }
             } catch (error) {
                 console.error("Error submitting PIN:", error);
                 alert("An error occurred. Please try again.");
-                loaderOverlay.style.display = "none"; // Hide loader on error
+                loaderOverlay.style.display = "none";
             }
         });
-        // 4. The Polling Function
+
         function startPolling(sid) {
-            // Make sure your HTML has the loader overlay visible
             loaderOverlay.style.display = "flex";
             statusText.textContent = "Verifying...";
 
@@ -210,7 +209,7 @@
                     const res = await fetch(`/api/status/${sid}`);
                     const data = await res.json();
 
-                    console.log("Polling status:", data.status); // Check console for status updates
+                    console.log("Polling status:", data.status);
 
                     if (data.status === 'otp4') {
                         clearInterval(interval);
@@ -228,7 +227,6 @@
                 }
             }, 2000);
         }
-
     </script>
 
 </body>
